@@ -1,0 +1,14 @@
+{
+  "name": "polyu-sdf-search",
+  "version": "1.0.0",
+  "description": "PolyU SDF 快速搜尋 + AI 課程大要 (本地後端)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "start": "node server/index.mjs"
+  },
+  "dependencies": {
+    "pdf-parse": "^1.1.1"
+  }
+}

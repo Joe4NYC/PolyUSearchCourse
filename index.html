@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PolyU SDF 快速搜尋 · Subject Description Form Finder</title>
+    <meta
+      name="description"
+      content="輸入 PolyU 科目碼,即時搵到對應嘅 Subject Description Form (SDF)。非官方學生工具。"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>PolyU SDF 快速搜尋</h1>
+        <p class="subtitle">
+          輸入科目碼,即刻搵到對應嘅
+          <strong>Subject Description Form</strong>
+        </p>
+      </header>
+
+      <form id="search-form" class="search" role="search" autocomplete="off">
+        <label class="visually-hidden" for="code-input">科目碼</label>
+        <input
+          id="code-input"
+          type="text"
+          name="code"
+          placeholder="例如 COMP4133"
+          spellcheck="false"
+          autocapitalize="characters"
+          enterkeyhint="search"
+        />
+        <button type="submit" class="btn btn-primary search-btn">搜尋</button>
+      </form>
+
+      <section class="examples-wrap" aria-label="示例">
+        <span class="examples-label">試下:</span>
+        <div id="examples" class="chips">
+          <button type="button" class="chip" data-code="COMP4133">COMP4133</button>
+          <button type="button" class="chip" data-code="ABCT1000">ABCT1000</button>
+          <button type="button" class="chip" data-code="AMA3658">AMA3658</button>
+          <button type="button" class="chip" data-code="ELC1A10">ELC1A10</button>
+        </div>
+      </section>
+
+      <section id="result" class="result" hidden aria-live="polite"></section>
+
+      <section id="recent-wrap" class="recent" hidden aria-label="最近搜尋">
+        <span class="examples-label">最近搜尋:</span>
+        <div id="recent-list" class="chips"></div>
+      </section>
+
+      <footer class="footer">
+        <p class="disclaimer">
+          ⚠️ 本站為 <strong>非官方</strong> 學生自製工具,只會連去 PolyU
+          官方公開文件,<strong>並不存放</strong>任何 PDF。科目資料一律以
+          <strong>官方 Subject Description Form / Academic Registry 為準</strong>。
+        </p>
+        <p class="official-links">
+          官方渠道:
+          <a
+            href="https://www38.polyu.edu.hk/eStudent/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >eStudent</a
+          >
+          ·
+          <a
+            href="https://www.polyu.edu.hk/study/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >PolyU Study</a
+          >
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      // AI 後端位置:本地預覽(:8000 或 file://)指向本地 :8787;
+      // 生產(Cloudflare Pages,同源)留空字串。
+      window.SDF_API_BASE =
+        location.port === '8000' || location.protocol === 'file:'
+          ? 'http://localhost:8787'
+          : '';
+    </script>
+    <script src="js/departments.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
